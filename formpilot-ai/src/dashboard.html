@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit Profile — FormPilot AI</title><link rel="stylesheet" href="dashboard.css"></head>
+<body><main class="page">
+<header class="page-head"><div class="heading"><div class="pencil">✎</div><div><h1>Edit Profile</h1><span class="tag">TELETALK JOB · PCC</span></div></div><div class="head-actions"><button class="danger" id="deleteBtn">▤ Delete</button><button class="save" id="saveBtn">▣ Save Changes</button></div></header>
+<section class="upload-panel"><div class="upload-copy"><div class="upload-icon">✦</div><div><h2>Import information with AI</h2><p>Upload a passport or previous application PDF. AI extracts the details and places them into the profile below.</p></div></div><div class="upload-controls"><label class="file-pick" for="pdfFile">＋ Choose PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><button id="extractBtn" class="ai-btn" disabled>Extract with AI</button><span id="fileName" class="file-name">No PDF selected</span></div><div class="progress" id="progress" hidden><span></span></div><p id="uploadStatus" class="upload-status" role="status">Your file is sent only to the AI server you configure. Review extracted information before saving.</p></section>
+<div class="toolbar"><div><strong>Applicant profile</strong><small>Fields can be edited manually at any time.</small></div><button class="outline" id="settingsBtn">⚙ AI Server Settings</button></div>
+<form id="profileForm">
+<div class="top-grid">
+<fieldset><legend>BASIC INFORMATION</legend><div class="grid two">
+<label>APPLICANT NAME<input name="applicantName"></label><label>APPLICANT NAME BANGLA<input name="applicantNameBn"></label>
+<label>FATHER NAME<input name="fatherName"></label><label>FATHER NAME BANGLA<input name="fatherNameBn"></label>
+<label>MOTHER NAME<input name="motherName"></label><label>MOTHER NAME BANGLA<input name="motherNameBn"></label>
+<label>DATE OF BIRTH<input name="dob" placeholder="DD-MMM-YYYY"></label><label>NATIONAL ID<input name="nationalId"></label>
+<label>MOBILE NUMBER<input name="mobile"></label><label>EMAIL<input name="email" type="email"></label>
+<label>RELIGION<input name="religion"></label><label>GENDER<input name="gender"></label>
+<label>MARITAL STATUS<input name="maritalStatus"></label><label>SPOUSE NAME<input name="spouseName"></label>
+<label>PASSPORT NUMBER<input name="passportNo"></label><label>NATIONALITY<input name="nationality"></label>
+</div></fieldset>
+<div class="address-stack"><fieldset><legend>PRESENT ADDRESS</legend><div class="grid two">
+<label>CARE OF<input name="presentCareOf"></label><label>VILLAGE<input name="presentVillage"></label>
+<label>DISTRICT<input name="presentDistrict"></label><label>UPAZILA<input name="presentUpazila"></label>
+<label>POST OFFICE<input name="presentPostOffice"></label><label>POST CODE<input name="presentPostCode"></label>
+</div></fieldset><fieldset><legend>PERMANENT ADDRESS</legend><div class="grid two">
+<label>CARE OF<input name="permanentCareOf"></label><label>VILLAGE<input name="permanentVillage"></label>
+<label>DISTRICT<input name="permanentDistrict"></label><label>UPAZILA<input name="permanentUpazila"></label>
+<label>POST OFFICE<input name="permanentPostOffice"></label><label>POST CODE<input name="permanentPostCode"></label>
+</div></fieldset></div></div>
+<fieldset class="education"><legend>EDUCATION</legend><div id="educationList" class="education-list"></div></fieldset>
+<fieldset><legend>PASSPORT DETAILS</legend><div class="grid two"><label>PASSPORT ISSUE DATE<input name="passportIssueDate"></label><label>PASSPORT EXPIRY DATE<input name="passportExpiryDate"></label><label>PLACE OF ISSUE<input name="passportPlaceOfIssue"></label><label>IDENTIFICATION MARK<input name="identificationMark"></label></div></fieldset>
+<div class="bottom-bar"><span id="saveStatus" role="status">Profile not saved yet.</span><div><button type="button" class="outline" id="exportBtn">Export JSON</button><button type="submit" class="save">Save Changes</button></div></div>
+</form>
+<footer>FormPilot AI · Private profile workspace · Always verify official application details before submission.</footer>
+</main>
+<dialog id="settingsDialog"><form method="dialog" class="settings-form"><h2>AI Server Settings</h2><p>Enter your own FormPilot backend URL. Keep AI API keys on the server—never inside the extension.</p><label>Backend URL<input id="backendUrl" placeholder="https://your-domain.com"></label><label>Access Token<input id="backendToken" type="password" placeholder="Token from your server .env file"></label><div class="dialog-actions"><button class="outline" value="cancel">Cancel</button><button id="saveSettings" class="save" value="default">Save server</button></div><small id="settingsStatus">The extension will request permission to connect to this server.</small></form></dialog>
+<script src="dashboard.js"></script></body></html>

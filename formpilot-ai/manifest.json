@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "FormPilot AI — Smart Form Assistant",
+  "version": "0.2.0",
+  "description": "Extract profile details from documents and assist with Bangladesh PCC and Teletalk forms.",
+  "action": { "default_title": "FormPilot AI", "default_popup": "src/popup.html" },
+  "permissions": ["storage", "activeTab", "tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "host_permissions": ["https://*.teletalk.com.bd/*", "https://pcc.police.gov.bd/*"],
+  "content_scripts": [{
+    "matches": ["https://*.teletalk.com.bd/*", "https://pcc.police.gov.bd/*"],
+    "js": ["src/content.js"],
+    "run_at": "document_idle"
+  }]
+}
